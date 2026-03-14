@@ -1,0 +1,90 @@
+
+
+HOME PAGE
+ABOUT CONTACT DONATOR RECEIVER SIGNIN(ADMIN,DONATOR,RECEIVER)
+
+
+ADMIN PAGE
+EDIT PWD
+ADD /EDIT LOCATION (CITY,AREA)
+DONATOR DONATION DETAILS
+RECEIVER DETAILS
+
+
+DONATOR
+EDIT PWD
+UPLOAD FOOD DONATION(VEG AND NON VEG)
+
+
+RECEIVER
+EDIT PWD
+ALERT FOR RECIVER
+logout
+ALERT FOR RECEIVER> view from uploadfooddetails
+Location come from  City and location table 
+------------------------------------------------------------------------------------------------------
+
+
+create database foodwaste2022
+create table admin( u varchar(100), pwd varchar(100));
+insert into admin values("admin","admin");
+create table dsignup( Username varchar(100), Mobile_No varchar(100),Email_Id varchar(100), pwd varchar(100));
+create table rsignup( Username varchar(100), Mobile_No varchar(100),Email_Id varchar(100), pwd varchar(100));
+create table location(  Id int Primary Key,City varchar(100), Area varchar(100));
+create table uploadfooddet( Id int Primary Key, Name varchar(100), Email_Id varchar(100),Food_Type  varchar(100), City  varchar(100),Location  varchar(100), 
+,Photo  varchar(100),Quantity  varchar(100),
+Dates  Date,Time Time,Expiry_Date Date,Lat varchar(100),Lan varchar(100));
+
+----------------------------------------------------------------------------
+ style="background-image:url(charity.jpg);"
+
+
+<style>
+#customers {
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width:1100px;
+}
+
+#customers td, #customers th {
+  border: 1px solid #000;
+  padding: 10px;
+  
+}
+
+#customers tr:nth-child(even){background-color:#50ad69;}
+
+#customers tr:hover {background-color: #F04E00;}
+
+#customers th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #50ad69;
+  color: black;
+}
+
+</style>
+
+========================================================================================================================================================================
+value="<?php 	$mysqli= new mysqli("localhost", "root", "", "foodwaste2022");
+
+if ($mysqli->connect_errno) 
+{
+	echo "Failed to connect to MySQL: (". $db->connect_errno . ") " . $db->connect_error;
+}
+
+
+
+$sql="select * from  uploadfooddet;
+$result=$mysqli->query($sql);
+
+
+$cnt=$result->num_rows ;
+$cnt=$cnt+1;
+$s="RO-00".$cnt."
+//$s=$s."-".$d."-".$m;
+
+//setcookie("pac",$cnt);
+echo $s;
+		   ?>">
